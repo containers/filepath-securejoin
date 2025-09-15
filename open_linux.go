@@ -71,8 +71,8 @@ func Reopen(handle *os.File, flags int) (*os.File, error) {
 	// We can't operate on /proc/thread-self/fd/$n directly when doing a
 	// re-open, so we need to open /proc/thread-self/fd and then open a single
 	// final component.
-	procFdDir, closer, err := procThreadSelf(procRoot, "fd/")
-	if err != nil {
+	procFdDir, closer, err1 := procThreadSelf(procRoot, "fd/")
+	if err1 != nil {
 		return nil, fmt.Errorf("get safe /proc/thread-self/fd handle: %w", err)
 	}
 	defer procFdDir.Close()
@@ -95,8 +95,8 @@ func Reopen(handle *os.File, flags int) (*os.File, error) {
 	flags |= unix.O_CLOEXEC
 	// Rather than just wrapping openatFile, open-code it so we can copy
 	// handle.Name().
-	reopenFd, err := unix.Openat(int(procFdDir.Fd()), fdStr, flags, 0)
-	if err != nil {
+	reopenFd, err2 := unix.Openat(int(procFdDir.Fd()), fdStr, flags, 0)
+	if err2 != nil {
 		return nil, fmt.Errorf("reopen fd %d: %w", handle.Fd(), err)
 	}
 	return os.NewFile(uintptr(reopenFd), handle.Name()), nil

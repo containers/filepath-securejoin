@@ -1,4 +1,4 @@
-//go:build linux && !go1.21
+//go:build linux && !go1.21 &&!go1.17
 
 // Copyright (C) 2024 SUSE LLC. All rights reserved.
 // Use of this source code is governed by a BSD-style
