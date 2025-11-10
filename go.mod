@@ -1,10 +1,10 @@
 module github.com/cyphar/filepath-securejoin
 
-go 1.17
+go 1.24.0
 
 require (
 	github.com/stretchr/testify v1.7.1
-	golang.org/x/sys v0.18.0
+	golang.org/x/sys v0.38.0
 )
 
 require (
